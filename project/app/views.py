@@ -1,3 +1,17 @@
-from django.shortcuts import render
+from django.http import HttpResponse
 
-# Create your views here.
+
+def home(request):
+    return HttpResponse("Hello world: Home")
+
+
+def reservations(request):
+    return HttpResponse("Hello world: Reservations")
+
+
+def about(request):
+    return HttpResponse("Hello world: About")
+
+
+def menu(request):
+    return HttpResponse("Hello world: Menu")
