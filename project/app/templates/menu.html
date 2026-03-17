@@ -32,7 +32,12 @@
       background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
     }
 
-    .menu-body { padding: 14px 16px 16px; }
+    .menu-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
 
     .menu-top {
       display: flex;
@@ -70,43 +75,52 @@
       justify-content: flex-start;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 14px;
+      position: relative;
     }
     .menu-actions form { display: inline-flex; align-items: center; gap: 10px; }
 
-    .qtybox {
-      width: 44px;
-      height: 44px;
+    .stepper {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      border-radius: 14px;
+      gap: 8px;
+      height: 44px;
+      padding: 0 8px;
+      border-radius: 16px;
       border: 1px solid rgba(20, 18, 31, 0.16);
       background: rgba(255, 255, 255, 0.78);
       box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
     }
 
-    .qtyinput {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      font: inherit;
+    .stepbtn {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(20, 18, 31, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 20px rgba(20, 18, 31, 0.06);
+      cursor: pointer;
       font-weight: 900;
+      line-height: 1;
+    }
+    .stepbtn:hover { transform: translateY(-1px); }
+
+    .stepval {
+      width: 30px;
       text-align: center;
-      color: inherit;
+      font-weight: 900;
+      border: 0;
       outline: none;
+      background: transparent;
+      color: inherit;
     }
 
-    .qtybox:focus-within {
-      border-color: rgba(20, 18, 31, 0.32);
-      box-shadow: 0 0 0 5px rgba(83, 213, 160, 0.16), 0 16px 34px rgba(20, 18, 31, 0.08);
-    }
+    /* Hide number spinners (we use +/- buttons). */
+    .stepval::-webkit-outer-spin-button,
+    .stepval::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .stepval[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
-    /* Hide spinners for a cleaner square control. */
-    .qtyinput::-webkit-outer-spin-button,
-    .qtyinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .qtyinput[type="number"] { -moz-appearance: textfield; appearance: textfield; }
     .addbtn {
       appearance: none;
       border: 1px solid rgba(20, 18, 31, 0.18);
@@ -151,8 +165,10 @@
           <div class="menu-actions">
             <form method="post" action="{% url 'cart_add' item.id %}">
               {% csrf_token %}
-              <div class="qtybox" aria-label="Quantity">
-                <input class="qtyinput" type="number" name="qty" value="1" min="1" max="50" />
+              <div class="stepper" data-stepper>
+                <button class="stepbtn" type="button" data-step="dec" aria-label="Decrease quantity">-</button>
+                <input class="stepval" type="number" name="qty" value="1" min="1" max="50" readonly aria-label="Quantity" />
+                <button class="stepbtn" type="button" data-step="inc" aria-label="Increase quantity">+</button>
               </div>
               <button class="addbtn" type="submit">Add to cart</button>
             </form>
@@ -166,4 +182,29 @@
       </div>
     {% endfor %}
   </section>
+
+  <script>
+    (function () {
+      function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-step]");
+        if (!btn) return;
+
+        var stepper = btn.closest("[data-stepper]");
+        if (!stepper) return;
+
+        var input = stepper.querySelector("input[name='qty']");
+        if (!input) return;
+
+        var min = parseInt(input.getAttribute("min") || "1", 10);
+        var max = parseInt(input.getAttribute("max") || "50", 10);
+        var cur = parseInt(input.value || String(min), 10);
+        if (isNaN(cur)) cur = min;
+
+        var next = cur + (btn.dataset.step === "inc" ? 1 : -1);
+        input.value = String(clamp(next, min, max));
+      });
+    })();
+  </script>
 {% endblock %}
