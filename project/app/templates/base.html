@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Momo{% endblock %}</title>
+    <style>
+      :root {
+        --ink: #14121f;
+        --muted: rgba(20, 18, 31, 0.65);
+        --paper: #fffdf8;
+        --line: rgba(20, 18, 31, 0.10);
+        --shadow: 0 16px 40px rgba(20, 18, 31, 0.10);
+
+        --sun: #ffd24a;
+        --coral: #ff6b4a;
+        --mint: #53d5a0;
+        --sky: #6db6ff;
+
+        --max: 1050px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 16px/1.6 "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+        background: var(--paper);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -120px;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.95;
+        filter: blur(0px);
+      }
+
+      body::before {
+        background:
+          radial-gradient(460px 460px at 12% 14%, rgba(255, 210, 74, 0.62) 0%, rgba(255, 210, 74, 0.0) 62%),
+          radial-gradient(520px 520px at 86% 18%, rgba(109, 182, 255, 0.55) 0%, rgba(109, 182, 255, 0.0) 64%),
+          radial-gradient(560px 560px at 82% 82%, rgba(83, 213, 160, 0.42) 0%, rgba(83, 213, 160, 0.0) 66%),
+          radial-gradient(520px 520px at 18% 82%, rgba(255, 107, 74, 0.32) 0%, rgba(255, 107, 74, 0.0) 66%);
+      }
+
+      body::after {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(20, 18, 31, 0.06) 0 1px, transparent 2px) 0 0 / 34px 34px;
+        opacity: 0.40;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 253, 248, 0.82);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 14px;
+        background:
+          radial-gradient(12px 12px at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.0)),
+          conic-gradient(from 215deg, var(--sun), var(--coral), var(--sky), var(--mint), var(--sun));
+        box-shadow: 0 10px 18px rgba(20, 18, 31, 0.14);
+      }
+      .brand .name {
+        font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .brand .tag { color: var(--muted); font-size: 13px; }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .navlink {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 18, 31, 0.10);
+        background: rgba(255, 255, 255, 0.60);
+        box-shadow: 0 10px 20px rgba(20, 18, 31, 0.06);
+      }
+
+      .navlink:hover {
+        text-decoration: none;
+        border-color: rgba(20, 18, 31, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .navlink.is-active {
+        border-color: rgba(20, 18, 31, 0.20);
+        background: linear-gradient(180deg, rgba(255, 210, 74, 0.55), rgba(255, 210, 74, 0.25));
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        margin-left: 8px;
+        font-size: 12px;
+        font-weight: 900;
+        background: rgba(255, 107, 74, 0.25);
+        border: 1px solid rgba(20, 18, 31, 0.12);
+      }
+
+      main { padding: 28px 0 54px; }
+
+      .card {
+        background: rgba(255, 255, 255, 0.70);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 22px;
+        border-radius: 26px;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(420px 280px at 82% 30%, rgba(109, 182, 255, 0.40), rgba(109, 182, 255, 0.0) 70%),
+          radial-gradient(460px 320px at 18% 80%, rgba(255, 107, 74, 0.26), rgba(255, 107, 74, 0.0) 70%),
+          rgba(255, 255, 255, 0.72);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: -40px -60px auto auto;
+        width: 260px;
+        height: 260px;
+        border-radius: 110px;
+        background: rgba(83, 213, 160, 0.35);
+        transform: rotate(18deg);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+        font-size: 38px;
+        line-height: 1.05;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+        font-size: 26px;
+        line-height: 1.1;
+      }
+      p { margin: 0 0 12px; color: var(--muted); }
+
+      .pillrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px dashed rgba(20, 18, 31, 0.25);
+        background: rgba(255, 255, 255, 0.65);
+        color: rgba(20, 18, 31, 0.80);
+        font-size: 13px;
+      }
+      .pill b { color: var(--ink); }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(8px);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .footer-title { font-weight: 700; margin: 0 0 6px; }
+      .contact { margin: 0; color: var(--muted); }
+      .contact a { color: var(--ink); }
+
+      .newsletter {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .newsletter input[type="email"] {
+        flex: 1 1 220px;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 18, 31, 0.16);
+        background: rgba(255, 255, 255, 0.80);
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        box-shadow: 0 12px 26px rgba(20, 18, 31, 0.06);
+      }
+      .newsletter input[type="email"]:focus {
+        outline: none;
+        border-color: rgba(20, 18, 31, 0.32);
+        box-shadow: 0 0 0 5px rgba(83, 213, 160, 0.18), 0 12px 26px rgba(20, 18, 31, 0.06);
+      }
+      .newsletter button {
+        appearance: none;
+        border: 1px solid rgba(20, 18, 31, 0.18);
+        background: linear-gradient(180deg, rgba(83, 213, 160, 0.70), rgba(83, 213, 160, 0.38));
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
+        white-space: nowrap;
+      }
+      .newsletter button:hover { transform: translateY(-1px); }
+
+      @media (max-width: 720px) {
+        .footer-grid { grid-template-columns: 1fr; }
+        h1 { font-size: 34px; }
+      }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="nav">
+          <a class="brand" href="{% url 'home' %}">
+            <span class="logo" aria-hidden="true"></span>
+            <span class="name">Momo</span>
+            <span class="tag">dumplings, done right</span>
+          </a>
+
+          <nav aria-label="Primary navigation">
+            <ul>
+              <li>
+                <a class="navlink {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'home' %}">Home</a>
+              </li>
+              <li>
+                <a class="navlink {% if request.resolver_match.url_name == 'menu' %}is-active{% endif %}" href="{% url 'menu' %}">Menu</a>
+              </li>
+              <li>
+                <a class="navlink {% if request.resolver_match.url_name == 'reservations' %}is-active{% endif %}" href="{% url 'reservations' %}">Reservations</a>
+              </li>
+              <li>
+                <a class="navlink {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About</a>
+              </li>
+              <li>
+                <a class="navlink {% if request.resolver_match.url_name == 'cart' %}is-active{% endif %}" href="{% url 'cart' %}">
+                  Cart{% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        {% if messages %}
+          <div style="margin: 0 0 14px;">
+            {% for message in messages %}
+              <div class="card" style="padding: 12px 14px; border-radius: 16px;">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-title">Contact Us</p>
+            <p class="contact">
+              Email: <a href="mailto:hello@momo.local">hello@momo.local</a><br />
+              Phone: <a href="tel:+15551234567">+1 (555) 123-4567</a><br />
+              Address: 123 Dumpling St, Melbourne
+            </p>
+
+            <p class="footer-title" style="margin-top: 14px;">Newsletter</p>
+            <p class="contact">Get dumpling drops, new specials, and openings. No spam.</p>
+            <form class="newsletter" method="post" action="{% url 'newsletter_subscribe' %}">
+              {% csrf_token %}
+              <input type="email" name="email_address" placeholder="you@example.com" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+          <div>
+            <p class="footer-title">Hours</p>
+            <p class="contact">
+              Mon to Fri: 11:30am to 9:00pm<br />
+              Sat to Sun: 12:00pm to 10:00pm
+            </p>
+          </div>
+        </div>
+        <p class="contact" style="margin-top: 14px;">
+          {% now "Y" %} Momo. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Menu | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .menu-card {
+      border-radius: 22px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .menu-card:hover { transform: translateY(-2px); }
+
+    .menu-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+    }
+
+    .menu-body { padding: 14px 16px 16px; }
+
+    .menu-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .menu-name {
+      margin: 0;
+      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .menu-price {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(255, 210, 74, 0.28);
+    }
+
+    .menu-desc {
+      margin: 0;
+      color: rgba(20, 18, 31, 0.62);
+      font-size: 14px;
+    }
+
+    .menu-actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .menu-actions form { display: inline-flex; align-items: center; gap: 10px; }
+
+    .qtybox {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 1px solid rgba(20, 18, 31, 0.16);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+
+    .qtyinput {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-weight: 900;
+      text-align: center;
+      color: inherit;
+      outline: none;
+    }
+
+    .qtybox:focus-within {
+      border-color: rgba(20, 18, 31, 0.32);
+      box-shadow: 0 0 0 5px rgba(83, 213, 160, 0.16), 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+
+    /* Hide spinners for a cleaner square control. */
+    .qtyinput::-webkit-outer-spin-button,
+    .qtyinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .qtyinput[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    .addbtn {
+      appearance: none;
+      border: 1px solid rgba(20, 18, 31, 0.18);
+      background: linear-gradient(180deg, rgba(83, 213, 160, 0.68), rgba(83, 213, 160, 0.30));
+      border-radius: 999px;
+      height: 44px;
+      padding: 0 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+    .addbtn:hover { transform: translateY(-1px); }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Menu</h1>
+    <p>Dumplings only. Pick your style, pick your sauce, repeat.</p>
+    <div class="pillrow">
+      <span class="pill"><b>Prices:</b> $15 to $35</span>
+      <span class="pill"><b>Photos:</b> sourced from MM-Food-100K</span>
+    </div>
+  </section>
+
+  <section class="menu-grid" aria-label="Menu items">
+    {% for item in items %}
+      <article class="menu-card">
+        {% if item.image_url %}
+          <img class="menu-img" src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy" />
+        {% else %}
+          <div class="menu-img" role="img" aria-label="{{ item.name }}"></div>
+        {% endif %}
+        <div class="menu-body">
+          <div class="menu-top">
+            <h2 class="menu-name">{{ item.name }}</h2>
+            <div class="menu-price">{{ item.price_display }}</div>
+          </div>
+          <p class="menu-desc">
+            {% if item.description %}{{ item.description }}{% else %}Handmade dumplings. Simple, good, fast.{% endif %}
+          </p>
+          <div class="menu-actions">
+            <form method="post" action="{% url 'cart_add' item.id %}">
+              {% csrf_token %}
+              <div class="qtybox" aria-label="Quantity">
+                <input class="qtyinput" type="number" name="qty" value="1" min="1" max="50" />
+              </div>
+              <button class="addbtn" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card">
+        <h2>No menu items yet</h2>
+        <p>Add items in Admin, or run your seed migration.</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

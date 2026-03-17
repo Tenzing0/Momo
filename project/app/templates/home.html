@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .home-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 18, 31, 0.18);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(255, 210, 74, 0.78), rgba(255, 210, 74, 0.36));
+    }
+    .btn-secondary {
+      background: linear-gradient(180deg, rgba(109, 182, 255, 0.55), rgba(109, 182, 255, 0.22));
+    }
+
+    .section {
+      margin-top: 16px;
+      border-radius: 26px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      overflow: hidden;
+    }
+
+    .section-inner { padding: 18px; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .art {
+      border-radius: 22px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.12);
+      background:
+        radial-gradient(280px 220px at 18% 30%, rgba(255, 210, 74, 0.55), rgba(255, 210, 74, 0.0) 65%),
+        radial-gradient(320px 240px at 84% 18%, rgba(109, 182, 255, 0.50), rgba(109, 182, 255, 0.0) 70%),
+        radial-gradient(320px 260px at 84% 84%, rgba(83, 213, 160, 0.38), rgba(83, 213, 160, 0.0) 72%),
+        rgba(255, 255, 255, 0.86);
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    .chiprow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.25);
+      background: rgba(255, 255, 255, 0.70);
+      font-size: 13px;
+      color: rgba(20, 18, 31, 0.75);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mini {
+      border-radius: 20px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .mini img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+    }
+
+    .mini .body { padding: 12px 12px 14px; }
+    .mini .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .mini h3 {
+      margin: 0;
+      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    .price {
+      font-weight: 900;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(83, 213, 160, 0.18);
+    }
+    .mini p { margin: 8px 0 0; font-size: 13px; color: rgba(20, 18, 31, 0.62); }
+
+    .cta-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cta-card {
+      border-radius: 24px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      background: rgba(255, 255, 255, 0.72);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      inset: -60px auto auto -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 90px;
+      opacity: 0.55;
+      transform: rotate(-12deg);
+    }
+    .cta-card.one::after { background: rgba(255, 107, 74, 0.28); }
+    .cta-card.two::after { background: rgba(109, 182, 255, 0.30); }
+
+    .cta-card h2 { margin-bottom: 6px; }
+    .cta-card p { margin-bottom: 12px; }
+
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .cta-band { grid-template-columns: 1fr; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Grow your dumpling cravings.</h1>
+    <p>One menu. A hundred moods. Crispy bottoms, steamy baskets, and sauces that slap.</p>
+    <div class="pillrow" aria-label="Highlights">
+      <span class="pill"><b>Menu:</b> dumplings only</span>
+      <span class="pill"><b>Prices:</b> $15 to $35</span>
+      <span class="pill"><b>Easy:</b> reserve in seconds</span>
+    </div>
+    <div class="home-cta" aria-label="Primary actions">
+      <a class="btn btn-primary" href="{% url 'menu' %}">View Menu</a>
+      <a class="btn btn-secondary" href="{% url 'reservations' %}">Book a Table</a>
+      <a class="btn" href="{% url 'about' %}">Our Story</a>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Signature vibe">
+    <div class="section-inner split">
+      <div>
+        <h2>Spread. Dip. Repeat.</h2>
+        <p>
+          We keep the menu tight and the flavors loud. Choose your dumpling style, pick a sauce, and let the cravings
+          do the rest.
+        </p>
+        <div class="chiprow" aria-label="Highlights">
+          <span class="chip">Steamed baskets</span>
+          <span class="chip">Crispy lace bottoms</span>
+          <span class="chip">Chili oil that shines</span>
+        </div>
+      </div>
+      <div class="art" aria-label="Dumpling photo">
+        <img src="https://picsum.photos/seed/momo-hero-bowl/1200/900" alt="A bowl of dumplings with sauce" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Featured menu">
+    <div class="section-inner">
+      <h2>Featured Dumplings</h2>
+      <p>Fresh picks from today’s menu. (Pulled from your database.)</p>
+      <div class="grid">
+        {% for item in featured_items %}
+          <article class="mini">
+            {% if item.image_url %}
+              <img src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy" />
+            {% else %}
+              <img src="https://picsum.photos/seed/menu-{{ item.id }}/1200/900" alt="{{ item.name }}" loading="lazy" />
+            {% endif %}
+            <div class="body">
+              <div class="top">
+                <h3>{{ item.name }}</h3>
+                <div class="price">{{ item.price_display }}</div>
+              </div>
+              <p>{% if item.description %}{{ item.description }}{% else %}Handmade dumplings. Simple, good, fast.{% endif %}</p>
+            </div>
+          </article>
+        {% empty %}
+          <div class="card" style="grid-column: 1 / -1;">
+            <h2>No menu items yet</h2>
+            <p>Add items in Admin or run your seed migration, then refresh this page.</p>
+          </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top: 12px;">
+        <a class="btn btn-primary" href="{% url 'menu' %}">See Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Calls to action">
+    <div class="cta-card one">
+      <h2>Reserve a Table</h2>
+      <p>Bring friends. Bring appetite. Tell us your time and we’ll hold your spot.</p>
+      <a class="btn btn-secondary" href="{% url 'reservations' %}">Reservations</a>
+    </div>
+    <div class="cta-card two">
+      <h2>Meet the Kitchen</h2>
+      <p>We’re small, fast, and dumpling-obsessed. Peek behind the folds.</p>
+      <a class="btn" href="{% url 'about' %}">About Momo</a>
+    </div>
+  </section>
+{% endblock %}

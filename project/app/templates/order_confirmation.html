@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }} | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .olist { margin-top: 12px; }
+    .oline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+    .oline + .oline { margin-top: 10px; }
+    .dim { color: rgba(20, 18, 31, 0.62); font-size: 13px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 18, 31, 0.18);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(255, 210, 74, 0.78), rgba(255, 210, 74, 0.36));
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Thank you for your order.</h1>
+    <p>Order #{{ order.id }} is <b>{{ order.get_status_display }}</b>. Your cart has been emptied.</p>
+    <div class="pillrow">
+      <span class="pill"><b>Total:</b> {{ order.total_display }}</span>
+      <span class="pill"><b>Email:</b> {{ order.customer_email }}</span>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top: 16px;">
+    <h2 style="margin-bottom: 6px;">Items</h2>
+    <p class="dim">This is a dummy receipt for demo purposes.</p>
+
+    <div class="olist" aria-label="Order items">
+      {% for it in order.items.all %}
+        <div class="oline">
+          <div>
+            <div><b>{{ it.name }}</b></div>
+            <div class="dim">Qty {{ it.quantity }}</div>
+          </div>
+          <div><b>{{ it.line_total_display }}</b></div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top: 12px;">
+      <a class="btn btn-primary" href="{% url 'menu' %}">Order More Dumplings</a>
+    </div>
+  </section>
+{% endblock %}

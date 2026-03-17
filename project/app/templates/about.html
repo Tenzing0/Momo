@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}About | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: 22px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(255, 210, 74, 0.22);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .story p { margin: 0; }
+
+    .photo {
+      border-radius: 22px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.12);
+      overflow: hidden;
+    }
+
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo .cap {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: rgba(20, 18, 31, 0.62);
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .polaroid {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(20, 18, 31, 0.10);
+      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.10);
+      padding: 10px;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.6deg); }
+    .polaroid:nth-child(3) { transform: rotate(0.6deg); }
+    .polaroid:nth-child(4) { transform: rotate(-1.6deg); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+    }
+
+    .polaroid .note {
+      font-size: 12px;
+      margin-top: 8px;
+      color: rgba(20, 18, 31, 0.62);
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .value {
+      border-radius: 18px;
+      border: 1px solid rgba(20, 18, 31, 0.10);
+      background: rgba(255, 255, 255, 0.70);
+      padding: 14px;
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+
+    .value h3 {
+      margin: 0 0 6px;
+      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .value p { margin: 0; font-size: 13px; }
+
+    .blobline {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 210, 74, 0.9), rgba(255, 107, 74, 0.8), rgba(109, 182, 255, 0.8));
+      margin: 10px 0 12px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .values { grid-template-columns: 1fr; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="kicker">ABOUT MOMO</div>
+    <h1>We make dumplings that disappear.</h1>
+    <p>
+      Momo is a tiny dumpling kitchen with a big obsession: dough that’s springy, fillings that taste alive, and sauces
+      that make you rethink “just one more”.
+    </p>
+    <div class="pillrow">
+      <span class="pill"><b>Focus:</b> dumplings only</span>
+      <span class="pill"><b>Made:</b> to order</span>
+      <span class="pill"><b>Promise:</b> crispy or steamy, always saucy</span>
+    </div>
+  </section>
+
+  <section class="about-grid" aria-label="About content">
+    <div class="panel">
+      <h2>Our Story</h2>
+      <div class="blobline" aria-hidden="true"></div>
+      <div class="story">
+        <p>
+          It started with a simple question: why do the best dumplings always come from the smallest places? We chased
+          that feeling. Not fancy. Not fussy. Just tight technique and loud flavor.
+        </p>
+        <p>
+          Every item on our menu is a dumpling on purpose. We’d rather do four things perfectly than forty things
+          politely. If you love spice, ask. If you hate onions, tell us. We’re listening.
+        </p>
+      </div>
+
+      <div class="values" aria-label="Our values">
+        <div class="value">
+          <h3>Handmade</h3>
+          <p>Small batches, real folds, no shortcuts. The texture is the point.</p>
+        </div>
+        <div class="value">
+          <h3>Saucy</h3>
+          <p>Chili oil, soy, vinegar. Balance first, heat second, joy always.</p>
+        </div>
+        <div class="value">
+          <h3>Fast</h3>
+          <p>Quick service without the “fast food” taste. Hot dumplings, now.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="collage" aria-label="Kitchen snapshots">
+      <div class="polaroid">
+        <img src="https://picsum.photos/seed/momo-fold/640/640" alt="Dumplings being folded" loading="lazy" />
+        <div class="note">Fold. Seal. Repeat.</div>
+      </div>
+      <div class="polaroid">
+        <img src="https://picsum.photos/seed/momo-steam/640/640" alt="Steaming basket in the kitchen" loading="lazy" />
+        <div class="note">Steam is our love language.</div>
+      </div>
+      <div class="polaroid">
+        <img src="https://picsum.photos/seed/momo-crisp/640/640" alt="Crispy dumplings in a pan" loading="lazy" />
+        <div class="note">Crispy bottom, tender top.</div>
+      </div>
+      <div class="polaroid">
+        <img src="https://picsum.photos/seed/momo-sauce/640/640" alt="Dumplings with chili oil sauce" loading="lazy" />
+        <div class="note">Sauce that wakes you up.</div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

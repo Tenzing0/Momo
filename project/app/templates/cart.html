@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Cart | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .cart-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .line {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(20, 18, 31, 0.12);
+      background: rgba(255, 255, 255, 0.70);
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+    }
+
+    .line + .line { margin-top: 10px; }
+
+    .thumb {
+      width: 84px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(20, 18, 31, 0.10);
+      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+    }
+
+    .meta h3 {
+      margin: 0;
+      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    .meta p { margin: 6px 0 0; font-size: 13px; color: rgba(20, 18, 31, 0.62); }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .qtyctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(255, 210, 74, 0.18);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .qbtn {
+      appearance: none;
+      border: 1px solid rgba(20, 18, 31, 0.16);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(20, 18, 31, 0.06);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .qbtn:hover { transform: translateY(-1px); }
+
+    .qty {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(255, 210, 74, 0.22);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .money {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(20, 18, 31, 0.22);
+      background: rgba(83, 213, 160, 0.18);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(20, 18, 31, 0.18);
+      background: rgba(255, 255, 255, 0.70);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-danger {
+      background: linear-gradient(180deg, rgba(255, 107, 74, 0.50), rgba(255, 107, 74, 0.20));
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(109, 182, 255, 0.50), rgba(109, 182, 255, 0.20));
+    }
+
+    .summary h2 { margin-bottom: 6px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; }
+    .row p { margin: 8px 0 0; }
+
+    @media (max-width: 900px) {
+      .cart-wrap { grid-template-columns: 1fr; }
+      .line { grid-template-columns: 72px 1fr; }
+      .right { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Cart</h1>
+    <p>Your dumplings are waiting. Add a few more, or head to reservations and dine in.</p>
+    <div class="pillrow">
+      <span class="pill"><b>Tip:</b> add items from the Menu page</span>
+      <span class="pill"><b>Next:</b> book a table when ready</span>
+    </div>
+  </section>
+
+  <section class="cart-wrap" aria-label="Cart contents">
+    <div class="card">
+      <h2 style="margin-bottom: 10px;">Items</h2>
+      {% for line in lines %}
+        <div class="line">
+          {% if line.item.image_url %}
+            <img class="thumb" src="{{ line.item.image_url }}" alt="{{ line.item.name }}" loading="lazy" />
+          {% else %}
+            <div class="thumb" role="img" aria-label="{{ line.item.name }}"></div>
+          {% endif %}
+
+          <div class="meta">
+            <h3>{{ line.item.name }}</h3>
+            <p>{{ line.item.price_display }} each</p>
+          </div>
+
+          <div class="right">
+            <div class="qtyctrl" aria-label="Quantity controls">
+              <form method="post" action="{% url 'cart_decrease' line.item.id %}">
+                {% csrf_token %}
+                <button class="qbtn" type="submit" aria-label="Decrease quantity">-</button>
+              </form>
+              <span aria-label="Quantity">{{ line.quantity }}</span>
+              <form method="post" action="{% url 'cart_add' line.item.id %}">
+                {% csrf_token %}
+                <button class="qbtn" type="submit" aria-label="Increase quantity">+</button>
+              </form>
+            </div>
+            <div class="money">{{ line.line_total_display }}</div>
+            <form method="post" action="{% url 'cart_remove' line.item.id %}">
+              {% csrf_token %}
+              <button class="btn btn-danger" type="submit">Remove</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p style="margin: 0; color: rgba(20, 18, 31, 0.62);">
+          Your cart is empty. Head to the Menu and add some dumplings.
+        </p>
+        <div style="margin-top: 12px;">
+          <a class="btn btn-primary" href="{% url 'menu' %}">Browse Menu</a>
+        </div>
+      {% endfor %}
+
+      {% if lines %}
+        <div style="margin-top: 12px;">
+          <form method="post" action="{% url 'cart_clear' %}">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Clear Cart</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="card summary" aria-label="Order summary">
+      <h2>Summary</h2>
+      <div class="row">
+        <p>Subtotal</p>
+        <p><b>{{ subtotal_display }}</b></p>
+      </div>
+      {% if lines %}
+        <p style="margin-top: 10px;">Ready to pay? This is a dummy checkout.</p>
+        <a class="btn btn-primary" href="{% url 'checkout' %}">Checkout</a>
+      {% endif %}
+      <p style="margin-top: 10px;">Dine-in? Lock your time.</p>
+      <a class="btn btn-primary" href="{% url 'reservations' %}">Book a Table</a>
+    </aside>
+  </section>
+{% endblock %}

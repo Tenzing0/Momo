@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Reservations | Momo{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 700; font-size: 13px; }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(20, 18, 31, 0.16);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 12px;
+      font: inherit;
+      color: inherit;
+      box-shadow: 0 12px 26px rgba(20, 18, 31, 0.06);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: rgba(20, 18, 31, 0.32);
+      box-shadow: 0 0 0 5px rgba(109, 182, 255, 0.22), 0 12px 26px rgba(20, 18, 31, 0.06);
+    }
+
+    .help,
+    .errors {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(20, 18, 31, 0.60);
+    }
+
+    .errors { color: rgba(210, 58, 58, 0.95); }
+
+    .full { grid-column: 1 / -1; }
+
+    .actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(20, 18, 31, 0.18);
+      background: linear-gradient(180deg, rgba(255, 210, 74, 0.72), rgba(255, 210, 74, 0.38));
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Reservations</h1>
+    <p>Send your details and we will hold a table for you.</p>
+    <div class="pillrow">
+      <span class="pill"><b>Guests:</b> tell us your party size</span>
+      <span class="pill"><b>Time:</b> pick your preferred time</span>
+      <span class="pill"><b>Notes:</b> add special requests</span>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top: 16px;">
+    <h2 style="margin-bottom: 6px;">Book a Table</h2>
+    <p class="help">Fields marked required must be filled out.</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <p class="errors">{{ form.non_field_errors }}</p>
+      {% endif %}
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}<p class="errors">{{ form.full_name.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.email_address.id_for_label }}">Email Address</label>
+          {{ form.email_address }}
+          {% if form.email_address.errors %}<p class="errors">{{ form.email_address.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+          {{ form.phone_number }}
+          {% if form.phone_number.errors %}<p class="errors">{{ form.phone_number.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.number_of_guests.id_for_label }}">Number of Guests</label>
+          {{ form.number_of_guests }}
+          {% if form.number_of_guests.errors %}<p class="errors">{{ form.number_of_guests.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.date.id_for_label }}">Date</label>
+          {{ form.date }}
+          {% if form.date.errors %}<p class="errors">{{ form.date.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.preferred_time.id_for_label }}">Preferred Time</label>
+          {{ form.preferred_time }}
+          {% if form.preferred_time.errors %}<p class="errors">{{ form.preferred_time.errors }}</p>{% endif %}
+        </div>
+
+        <div class="field full">
+          <label for="{{ form.special_request.id_for_label }}">Special Request</label>
+          {{ form.special_request }}
+          {% if form.special_request.errors %}<p class="errors">{{ form.special_request.errors }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Reserve</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
