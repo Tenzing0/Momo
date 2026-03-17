@@ -266,39 +266,7 @@
     {% block extra_head %}{% endblock %}
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="nav">
-          <a class="brand" href="{% url 'home' %}">
-            <span class="logo" aria-hidden="true"></span>
-            <span class="name">Momo</span>
-            <span class="tag">dumplings, done right</span>
-          </a>
-
-          <nav aria-label="Primary navigation">
-            <ul>
-              <li>
-                <a class="navlink {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'home' %}">Home</a>
-              </li>
-              <li>
-                <a class="navlink {% if request.resolver_match.url_name == 'menu' %}is-active{% endif %}" href="{% url 'menu' %}">Menu</a>
-              </li>
-              <li>
-                <a class="navlink {% if request.resolver_match.url_name == 'reservations' %}is-active{% endif %}" href="{% url 'reservations' %}">Reservations</a>
-              </li>
-              <li>
-                <a class="navlink {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About</a>
-              </li>
-              <li>
-                <a class="navlink {% if request.resolver_match.url_name == 'cart' %}is-active{% endif %}" href="{% url 'cart' %}">
-                  Cart{% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </header>
+    {% include "partials/header.html" %}
 
     <main>
       <div class="wrap">
@@ -315,37 +283,6 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="footer-grid">
-          <div>
-            <p class="footer-title">Contact Us</p>
-            <p class="contact">
-              Email: <a href="mailto:hello@momo.local">hello@momo.local</a><br />
-              Phone: <a href="tel:+15551234567">+1 (555) 123-4567</a><br />
-              Address: 123 Dumpling St, Melbourne
-            </p>
-
-            <p class="footer-title" style="margin-top: 14px;">Newsletter</p>
-            <p class="contact">Get dumpling drops, new specials, and openings. No spam.</p>
-            <form class="newsletter" method="post" action="{% url 'newsletter_subscribe' %}">
-              {% csrf_token %}
-              <input type="email" name="email_address" placeholder="you@example.com" required />
-              <button type="submit">Subscribe</button>
-            </form>
-          </div>
-          <div>
-            <p class="footer-title">Hours</p>
-            <p class="contact">
-              Mon to Fri: 11:30am to 9:00pm<br />
-              Sat to Sun: 12:00pm to 10:00pm
-            </p>
-          </div>
-        </div>
-        <p class="contact" style="margin-top: 14px;">
-          {% now "Y" %} Momo. All rights reserved.
-        </p>
-      </div>
-    </footer>
+    {% include "partials/footer.html" %}
   </body>
 </html>

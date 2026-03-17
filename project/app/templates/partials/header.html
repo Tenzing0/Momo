@@ -1,0 +1,34 @@
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="name">Momo</span>
+        <span class="tag">dumplings, done right</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li>
+            <a class="navlink {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'home' %}">Home</a>
+          </li>
+          <li>
+            <a class="navlink {% if request.resolver_match.url_name == 'menu' %}is-active{% endif %}" href="{% url 'menu' %}">Menu</a>
+          </li>
+          <li>
+            <a class="navlink {% if request.resolver_match.url_name == 'reservations' %}is-active{% endif %}" href="{% url 'reservations' %}">Reservations</a>
+          </li>
+          <li>
+            <a class="navlink {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'about' %}">About</a>
+          </li>
+          <li>
+            <a class="navlink {% if request.resolver_match.url_name == 'cart' %}is-active{% endif %}" href="{% url 'cart' %}">
+              Cart{% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
