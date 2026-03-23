@@ -133,6 +133,19 @@
       box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
     }
     .addbtn:hover { transform: translateY(-1px); }
+    .addbtn.added {
+      background: linear-gradient(180deg, rgba(255,210,74,0.72), rgba(255,210,74,0.35));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .menu-card {
+        animation: cardIn 0.38s ease both;
+      }
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0);    }
+      }
+    }
   </style>
 {% endblock %}
 
@@ -187,23 +200,40 @@
     (function () {
       function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
-      document.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-step]");
+      /* Stagger card entrance animations */
+      document.querySelectorAll('.menu-card').forEach(function (card, i) {
+        card.style.animationDelay = (i * 0.06) + 's';
+      });
+
+      /* Quantity stepper */
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-step]');
         if (!btn) return;
-
-        var stepper = btn.closest("[data-stepper]");
+        var stepper = btn.closest('[data-stepper]');
         if (!stepper) return;
-
         var input = stepper.querySelector("input[name='qty']");
         if (!input) return;
-
-        var min = parseInt(input.getAttribute("min") || "1", 10);
-        var max = parseInt(input.getAttribute("max") || "50", 10);
+        var min = parseInt(input.getAttribute('min') || '1', 10);
+        var max = parseInt(input.getAttribute('max') || '50', 10);
         var cur = parseInt(input.value || String(min), 10);
         if (isNaN(cur)) cur = min;
+        input.value = String(clamp(cur + (btn.dataset.step === 'inc' ? 1 : -1), min, max));
+      });
 
-        var next = cur + (btn.dataset.step === "inc" ? 1 : -1);
-        input.value = String(clamp(next, min, max));
+      /* Add-to-cart button feedback */
+      document.querySelectorAll('.menu-actions form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+          var addbtn = form.querySelector('.addbtn');
+          if (!addbtn) return;
+          addbtn.textContent = 'Added ✓';
+          addbtn.classList.add('added');
+          addbtn.disabled = true;
+          setTimeout(function () {
+            addbtn.textContent = 'Add to cart';
+            addbtn.classList.remove('added');
+            addbtn.disabled = false;
+          }, 1400);
+        });
       });
     })();
   </script>

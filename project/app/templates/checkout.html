@@ -132,6 +132,45 @@
       </form>
     </div>
 
+    <script>
+      (function () {
+        /* Card number: auto-format as groups of 4 */
+        var cardInput = document.getElementById('id_card_number');
+        if (cardInput) {
+          cardInput.addEventListener('input', function () {
+            var digits = this.value.replace(/\D/g, '').substring(0, 16);
+            var groups = digits.match(/.{1,4}/g);
+            this.value = groups ? groups.join(' ') : digits;
+          });
+        }
+
+        /* Expiry: auto-insert slash after MM */
+        var expiryInput = document.getElementById('id_expiry');
+        if (expiryInput) {
+          expiryInput.addEventListener('input', function (e) {
+            var raw = this.value.replace(/\D/g, '').substring(0, 4);
+            if (raw.length >= 3) {
+              this.value = raw.substring(0, 2) + '/' + raw.substring(2);
+            } else {
+              this.value = raw;
+            }
+          });
+        }
+
+        /* Submit loading state */
+        var form = document.querySelector('.checkout-grid form');
+        if (form) {
+          form.addEventListener('submit', function () {
+            var btn = form.querySelector('[type="submit"]');
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = 'Processing…';
+            }
+          });
+        }
+      })();
+    </script>
+
     <aside class="card" aria-label="Order summary">
       <h2>Summary</h2>
       <div class="minirow">

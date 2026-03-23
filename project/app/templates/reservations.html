@@ -140,4 +140,19 @@
       </div>
     </form>
   </section>
+
+  <script>
+    (function () {
+      var form = document.querySelector('.card form');
+      if (form) {
+        form.addEventListener('submit', function () {
+          var btn = form.querySelector('[type="submit"]');
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Reserving…';
+          }
+        });
+      }
+    })();
+  </script>
 {% endblock %}
