@@ -6,37 +6,40 @@
   <style>
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
     }
 
     .menu-card {
-      border-radius: 22px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.25);
+      border-top: 3px solid var(--saffron);
+      background: rgba(250,243,228,0.96);
+      box-shadow: 0 6px 24px rgba(28,14,5,0.10);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 100%;
+      transition: transform 0.18s, box-shadow 0.18s;
     }
-
-    .menu-card:hover { transform: translateY(-2px); }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(28,14,5,0.16);
+    }
 
     .menu-img {
       aspect-ratio: 4 / 3;
       width: 100%;
       object-fit: cover;
       display: block;
-      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+      background: linear-gradient(135deg, rgba(200,150,12,0.28), rgba(139,26,26,0.18));
     }
 
     .menu-body {
       padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
-      height: 100%;
+      flex: 1;
     }
 
     .menu-top {
@@ -49,25 +52,30 @@
 
     .menu-name {
       margin: 0;
-      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
-      font-size: 20px;
-      line-height: 1.15;
+      font-family: "Cinzel", serif;
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--crimson-deep);
     }
 
     .menu-price {
-      font-weight: 800;
-      letter-spacing: 0.2px;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 13px;
       white-space: nowrap;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(255, 210, 74, 0.28);
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.35);
+      background: rgba(200,150,12,0.12);
+      color: var(--crimson);
     }
 
     .menu-desc {
       margin: 0;
-      color: rgba(20, 18, 31, 0.62);
-      font-size: 14px;
+      color: rgba(28,14,5,0.58);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.55;
     }
 
     .menu-actions {
@@ -77,73 +85,83 @@
       gap: 10px;
       margin-top: auto;
       padding-top: 14px;
-      position: relative;
     }
     .menu-actions form { display: inline-flex; align-items: center; gap: 10px; }
 
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 44px;
+      gap: 6px;
+      height: 42px;
       padding: 0 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(20, 18, 31, 0.16);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.30);
+      background: rgba(250,243,228,0.90);
+      box-shadow: 0 4px 12px rgba(28,14,5,0.08);
     }
 
     .stepbtn {
-      width: 30px;
-      height: 30px;
-      border-radius: 12px;
-      border: 1px solid rgba(20, 18, 31, 0.14);
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 20px rgba(20, 18, 31, 0.06);
+      width: 28px;
+      height: 28px;
+      border-radius: 3px;
+      border: 1px solid rgba(139,26,26,0.20);
+      background: rgba(139,26,26,0.06);
+      box-shadow: 0 2px 6px rgba(28,14,5,0.06);
       cursor: pointer;
+      font-family: "Cinzel", serif;
       font-weight: 900;
+      font-size: 16px;
       line-height: 1;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s;
     }
-    .stepbtn:hover { transform: translateY(-1px); }
+    .stepbtn:hover { background: rgba(139,26,26,0.12); }
 
     .stepval {
       width: 30px;
       text-align: center;
-      font-weight: 900;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
       border: 0;
       outline: none;
       background: transparent;
-      color: inherit;
+      color: var(--dark);
     }
-
-    /* Hide number spinners (we use +/- buttons). */
     .stepval::-webkit-outer-spin-button,
     .stepval::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .stepval[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
     .addbtn {
       appearance: none;
-      border: 1px solid rgba(20, 18, 31, 0.18);
-      background: linear-gradient(180deg, rgba(83, 213, 160, 0.68), rgba(83, 213, 160, 0.30));
-      border-radius: 999px;
-      height: 44px;
-      padding: 0 14px;
-      font-weight: 900;
+      border: 1px solid var(--gold);
+      background: linear-gradient(160deg, #D4930E, #C8960C);
+      border-radius: 3px;
+      height: 42px;
+      padding: 0 16px;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--crimson-deep);
       cursor: pointer;
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      box-shadow: 0 4px 14px rgba(28,14,5,0.12);
+      transition: transform 0.16s, box-shadow 0.16s;
     }
-    .addbtn:hover { transform: translateY(-1px); }
+    .addbtn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(28,14,5,0.18); }
     .addbtn.added {
-      background: linear-gradient(180deg, rgba(255,210,74,0.72), rgba(255,210,74,0.35));
+      background: linear-gradient(160deg, #2AB5A5, #2A9D8F);
+      border-color: #2A9D8F;
+      color: #fff;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .menu-card {
-        animation: cardIn 0.38s ease both;
-      }
+      .menu-card { animation: cardIn 0.38s ease both; }
       @keyframes cardIn {
-        from { opacity: 0; transform: translateY(14px); }
-        to   { opacity: 1; transform: translateY(0);    }
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
       }
     }
   </style>
@@ -151,11 +169,11 @@
 
 {% block content %}
   <section class="hero">
-    <h1>Menu</h1>
-    <p>Dumplings only. Pick your style, pick your sauce, repeat.</p>
+    <h1>Our Menu</h1>
+    <p>Dumplings only — pick your style, pick your sauce, and fold yourself into happiness.</p>
     <div class="pillrow">
       <span class="pill"><b>Prices:</b> $15 to $35</span>
-      <span class="pill"><b>Photos:</b> sourced from MM-Food-100K</span>
+      <span class="pill"><b>Tradition:</b> Tibetan recipes, fresh daily</span>
     </div>
   </section>
 
@@ -173,13 +191,13 @@
             <div class="menu-price">{{ item.price_display }}</div>
           </div>
           <p class="menu-desc">
-            {% if item.description %}{{ item.description }}{% else %}Handmade dumplings. Simple, good, fast.{% endif %}
+            {% if item.description %}{{ item.description }}{% else %}Handmade Tibetan dumplings, folded with care.{% endif %}
           </p>
           <div class="menu-actions">
             <form method="post" action="{% url 'cart_add' item.id %}">
               {% csrf_token %}
               <div class="stepper" data-stepper>
-                <button class="stepbtn" type="button" data-step="dec" aria-label="Decrease quantity">-</button>
+                <button class="stepbtn" type="button" data-step="dec" aria-label="Decrease quantity">−</button>
                 <input class="stepval" type="number" name="qty" value="1" min="1" max="50" readonly aria-label="Quantity" />
                 <button class="stepbtn" type="button" data-step="inc" aria-label="Increase quantity">+</button>
               </div>
@@ -200,12 +218,10 @@
     (function () {
       function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
-      /* Stagger card entrance animations */
       document.querySelectorAll('.menu-card').forEach(function (card, i) {
         card.style.animationDelay = (i * 0.06) + 's';
       });
 
-      /* Quantity stepper */
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-step]');
         if (!btn) return;
@@ -220,7 +236,6 @@
         input.value = String(clamp(cur + (btn.dataset.step === 'inc' ? 1 : -1), min, max));
       });
 
-      /* Add-to-cart button feedback */
       document.querySelectorAll('.menu-actions form').forEach(function (form) {
         form.addEventListener('submit', function () {
           var addbtn = form.querySelector('.addbtn');

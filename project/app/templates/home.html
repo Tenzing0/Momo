@@ -4,74 +4,82 @@
 
 {% block extra_head %}
   <style>
-    .home-cta {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-    }
+    /* ── Buttons ─────────────────────────────────── */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(20, 18, 31, 0.18);
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
-      font-weight: 900;
-      letter-spacing: 0.2px;
+      padding: 10px 18px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.40);
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.72);
+      transition: transform 0.16s, box-shadow 0.16s;
+      box-shadow: 0 4px 14px rgba(28,14,5,0.12);
     }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,14,5,0.18); }
     .btn-primary {
-      background: linear-gradient(180deg, rgba(255, 210, 74, 0.78), rgba(255, 210, 74, 0.36));
+      background: linear-gradient(160deg, #D4930E, #C8960C);
+      color: var(--crimson-deep) !important;
+      border-color: #C8960C;
     }
     .btn-secondary {
-      background: linear-gradient(180deg, rgba(109, 182, 255, 0.55), rgba(109, 182, 255, 0.22));
+      background: linear-gradient(160deg, #2AB5A5, #2A9D8F);
+      color: #fff !important;
+      border-color: #2A9D8F;
+    }
+    .btn-outline {
+      background: rgba(250,243,228,0.80);
+      color: var(--crimson) !important;
+      border-color: rgba(139,26,26,0.30);
     }
 
+    .home-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+
+    /* ── Divider ─────────────────────────────────── */
+    .ornament {
+      text-align: center;
+      color: rgba(200,150,12,0.45);
+      font-size: 18px;
+      margin: 24px 0 0;
+      letter-spacing: 8px;
+    }
+
+    /* ── Section ─────────────────────────────────── */
     .section {
-      margin-top: 16px;
-      border-radius: 26px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
+      margin-top: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.28);
+      border-top: 3px solid var(--crimson);
+      background: rgba(250,243,228,0.95);
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
-
-    .section-inner { padding: 18px; }
+    .section-inner { padding: 22px; }
 
     .split {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 16px;
+      gap: 20px;
       align-items: center;
     }
 
+    /* ── Art panel ───────────────────────────────── */
     .art {
-      border-radius: 22px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.28);
       overflow: hidden;
-      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.12);
+      box-shadow: 0 12px 36px rgba(28,14,5,0.14);
       background:
-        radial-gradient(280px 220px at 18% 30%, rgba(255, 210, 74, 0.55), rgba(255, 210, 74, 0.0) 65%),
-        radial-gradient(320px 240px at 84% 18%, rgba(109, 182, 255, 0.50), rgba(109, 182, 255, 0.0) 70%),
-        radial-gradient(320px 260px at 84% 84%, rgba(83, 213, 160, 0.38), rgba(83, 213, 160, 0.0) 72%),
-        rgba(255, 255, 255, 0.86);
+        radial-gradient(280px 220px at 18% 30%, rgba(200,150,12,0.18), transparent 65%),
+        radial-gradient(320px 240px at 84% 18%, rgba(139,26,26,0.14), transparent 70%),
+        radial-gradient(320px 260px at 84% 84%, rgba(42,157,143,0.12), transparent 72%),
+        rgba(250,243,228,0.95);
       position: relative;
       aspect-ratio: 4 / 3;
-    }
-
-    .art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      mix-blend-mode: multiply;
-      opacity: 0.92;
     }
 
     .dumpling-stage {
@@ -86,146 +94,152 @@
       width: min(520px, 100%);
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 18px 26px rgba(20, 18, 31, 0.16));
+      filter: drop-shadow(0 18px 26px rgba(28,14,5,0.18));
     }
 
     .floaty {
       transform-origin: 50% 60%;
       animation: floaty 3.2s ease-in-out infinite;
     }
-
     .wobble {
       transform-origin: 50% 60%;
       animation: wobble 2.1s ease-in-out infinite;
     }
-
     .steam {
-      opacity: 0.0;
+      opacity: 0;
       animation: steam 2.2s ease-in-out infinite;
     }
     .steam.s2 { animation-delay: 0.35s; }
     .steam.s3 { animation-delay: 0.75s; }
 
     @keyframes floaty {
-      0%, 100% { transform: translateY(0px); }
+      0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
     }
-
     @keyframes wobble {
-      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
       50% { transform: rotate(1.8deg) translateY(-6px); }
     }
-
     @keyframes steam {
-      0% { opacity: 0.0; transform: translateY(10px) scale(0.98); }
-      25% { opacity: 0.85; }
-      100% { opacity: 0.0; transform: translateY(-26px) scale(1.02); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      25% { opacity: 0.80; }
+      100% { opacity: 0; transform: translateY(-26px) scale(1.02); }
     }
-
     @media (prefers-reduced-motion: reduce) {
       .floaty, .wobble, .steam { animation: none !important; }
       .steam { opacity: 0.6; }
     }
 
-    .chiprow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .chiprow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
     .chip {
       display: inline-flex;
       align-items: center;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.25);
-      background: rgba(255, 255, 255, 0.70);
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.30);
+      background: rgba(200,150,12,0.08);
       font-size: 13px;
-      color: rgba(20, 18, 31, 0.75);
+      color: rgba(28,14,5,0.72);
+      font-family: "Lora", serif;
+      font-style: italic;
     }
 
+    /* ── Featured grid ───────────────────────────── */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .mini {
-      border-radius: 20px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.25);
+      border-top: 3px solid var(--saffron);
+      background: rgba(250,243,228,0.96);
+      box-shadow: 0 6px 24px rgba(28,14,5,0.10);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 100%;
+      transition: transform 0.18s, box-shadow 0.18s;
     }
+    .mini:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(28,14,5,0.15); }
 
     .mini img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
-      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+      background: linear-gradient(135deg, rgba(200,150,12,0.30), rgba(139,26,26,0.20));
     }
 
-    .mini .body { padding: 12px 12px 14px; }
+    .mini .body { padding: 12px 14px 16px; }
     .mini .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
     .mini h3 {
       margin: 0;
-      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
-      font-size: 18px;
-      line-height: 1.15;
+      font-family: "Cinzel", serif;
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--crimson-deep);
     }
     .price {
-      font-weight: 900;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 13px;
       white-space: nowrap;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(83, 213, 160, 0.18);
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.35);
+      background: rgba(200,150,12,0.12);
+      color: var(--crimson);
     }
-    .mini p { margin: 8px 0 0; font-size: 13px; color: rgba(20, 18, 31, 0.62); }
+    .mini p { margin: 8px 0 0; font-size: 13px; color: rgba(28,14,5,0.60); font-style: italic; }
 
+    /* ── CTA band ────────────────────────────────── */
     .cta-band {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
+      gap: 14px;
+      margin-top: 18px;
     }
     .cta-card {
-      border-radius: 24px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      padding: 18px;
-      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
-      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.28);
+      padding: 22px;
+      box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
     }
-    .cta-card::after {
-      content: "";
-      position: absolute;
-      inset: -60px auto auto -60px;
-      width: 220px;
-      height: 220px;
-      border-radius: 90px;
-      opacity: 0.55;
-      transform: rotate(-12deg);
+    .cta-card.one {
+      background:
+        radial-gradient(320px 200px at 90% 10%, rgba(139,26,26,0.12), transparent 70%),
+        rgba(250,243,228,0.96);
+      border-top: 3px solid var(--crimson);
     }
-    .cta-card.one::after { background: rgba(255, 107, 74, 0.28); }
-    .cta-card.two::after { background: rgba(109, 182, 255, 0.30); }
-
-    .cta-card h2 { margin-bottom: 6px; }
-    .cta-card p { margin-bottom: 12px; }
+    .cta-card.two {
+      background:
+        radial-gradient(320px 200px at 10% 90%, rgba(42,157,143,0.14), transparent 70%),
+        rgba(250,243,228,0.96);
+      border-top: 3px solid var(--turquoise);
+    }
+    .cta-card h2 { margin-bottom: 8px; }
+    .cta-card p { margin-bottom: 16px; }
 
     @media (max-width: 900px) {
       .split { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
       .cta-band { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 {% endblock %}
 
 {% block content %}
   <section class="hero">
-    <h1>Grow your dumpling cravings.</h1>
-    <p>One menu. A hundred moods. Crispy bottoms, steamy baskets, and sauces that slap.</p>
+    <h1>Handcrafted from the Himalayas.</h1>
+    <p>Authentic Tibetan dumplings — steamed, crispy, or fried. Made with centuries of tradition and today's appetite.</p>
     <div class="pillrow" aria-label="Highlights">
       <span class="pill"><b>Menu:</b> dumplings only</span>
       <span class="pill"><b>Prices:</b> $15 to $35</span>
@@ -234,55 +248,55 @@
     <div class="home-cta" aria-label="Primary actions">
       <a class="btn btn-primary" href="{% url 'menu' %}">View Menu</a>
       <a class="btn btn-secondary" href="{% url 'reservations' %}">Book a Table</a>
-      <a class="btn" href="{% url 'about' %}">Our Story</a>
+      <a class="btn btn-outline" href="{% url 'about' %}">Our Story</a>
     </div>
   </section>
 
   <section class="section" aria-label="Signature vibe">
     <div class="section-inner split">
       <div>
-        <h2>Spread. Dip. Repeat.</h2>
+        <h2>Fold. Steam. Devour.</h2>
         <p>
-          We keep the menu tight and the flavors loud. Choose your dumpling style, pick a sauce, and let the cravings
-          do the rest.
+          Every momo is shaped by hand — pinched, pleated, and placed in bamboo baskets over boiling water.
+          The dough is soft, the filling is loud, the sauce will ruin you for other dumplings.
         </p>
         <div class="chiprow" aria-label="Highlights">
-          <span class="chip">Steamed baskets</span>
-          <span class="chip">Crispy lace bottoms</span>
-          <span class="chip">Chili oil that shines</span>
+          <span class="chip">Bamboo-steamed baskets</span>
+          <span class="chip">Crispy pan-fried momos</span>
+          <span class="chip">Himalayan chili achar</span>
         </div>
       </div>
       <div class="art" role="img" aria-label="Animated dumpling">
         <div class="dumpling-stage" aria-hidden="true">
           <svg class="dumpling-svg" viewBox="0 0 900 650">
-            <!-- plate -->
-            <ellipse cx="450" cy="520" rx="300" ry="95" fill="rgba(20,18,31,0.08)"></ellipse>
-            <ellipse cx="450" cy="506" rx="290" ry="85" fill="rgba(255,255,255,0.78)"></ellipse>
-            <ellipse cx="450" cy="504" rx="250" ry="70" fill="rgba(109,182,255,0.12)"></ellipse>
+            <!-- plate shadow -->
+            <ellipse cx="450" cy="520" rx="300" ry="95" fill="rgba(28,14,5,0.07)"></ellipse>
+            <ellipse cx="450" cy="506" rx="290" ry="85" fill="rgba(250,243,228,0.85)"></ellipse>
+            <ellipse cx="450" cy="504" rx="250" ry="70" fill="rgba(200,150,12,0.08)"></ellipse>
 
             <!-- sauce bowl -->
             <g class="floaty">
-              <ellipse cx="640" cy="430" rx="120" ry="44" fill="rgba(20,18,31,0.10)"></ellipse>
-              <path d="M540 420c0 60 200 60 200 0 0-38-55-62-100-62s-100 24-100 62z" fill="rgba(255,255,255,0.82)" stroke="rgba(20,18,31,0.10)" stroke-width="3"/>
-              <path d="M560 418c0 34 160 34 160 0 0-22-44-38-80-38s-80 16-80 38z" fill="rgba(255,107,74,0.30)"/>
-              <path d="M580 412c0 22 120 22 120 0 0-14-33-24-60-24s-60 10-60 24z" fill="rgba(255,107,74,0.42)"/>
+              <ellipse cx="640" cy="430" rx="120" ry="44" fill="rgba(28,14,5,0.08)"></ellipse>
+              <path d="M540 420c0 60 200 60 200 0 0-38-55-62-100-62s-100 24-100 62z" fill="rgba(250,243,228,0.90)" stroke="rgba(200,150,12,0.25)" stroke-width="3"/>
+              <path d="M560 418c0 34 160 34 160 0 0-22-44-38-80-38s-80 16-80 38z" fill="rgba(200,50,30,0.25)"/>
+              <path d="M580 412c0 22 120 22 120 0 0-14-33-24-60-24s-60 10-60 24z" fill="rgba(200,50,30,0.40)"/>
             </g>
 
             <!-- steam -->
-            <g fill="none" stroke="rgba(20,18,31,0.35)" stroke-width="6" stroke-linecap="round">
+            <g fill="none" stroke="rgba(200,150,12,0.40)" stroke-width="6" stroke-linecap="round">
               <path class="steam s1" d="M280 360c-18-22-18-42 0-60" />
               <path class="steam s2" d="M330 350c-18-24-18-46 0-66" />
               <path class="steam s3" d="M380 360c-18-22-18-42 0-60" />
             </g>
 
-            <!-- dumpling -->
+            <!-- dumpling body -->
             <g class="wobble">
               <path d="M250 470c40-70 120-110 210-110s170 40 210 110c10 18-4 44-28 50-68 18-124 26-182 26s-114-8-182-26c-24-6-38-32-28-50z"
-                    fill="rgba(255, 240, 218, 0.98)"
-                    stroke="rgba(20,18,31,0.14)"
+                    fill="rgba(255, 240, 210, 0.98)"
+                    stroke="rgba(200,150,12,0.30)"
                     stroke-width="4"/>
               <!-- pleats -->
-              <g stroke="rgba(20,18,31,0.12)" stroke-width="4" stroke-linecap="round">
+              <g stroke="rgba(139,26,26,0.18)" stroke-width="4" stroke-linecap="round">
                 <path d="M300 420c18 16 44 28 76 34" />
                 <path d="M340 400c18 18 46 34 84 44" />
                 <path d="M390 392c20 20 54 38 98 48" />
@@ -292,7 +306,7 @@
               </g>
               <!-- shine -->
               <path d="M330 455c46-54 120-84 170-84 34 0 62 6 86 18"
-                    fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="10" stroke-linecap="round"/>
+                    fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="10" stroke-linecap="round"/>
             </g>
           </svg>
         </div>
@@ -302,8 +316,8 @@
 
   <section class="section" aria-label="Featured menu">
     <div class="section-inner">
-      <h2>Featured Dumplings</h2>
-      <p>Fresh picks from today’s menu. (Pulled from your database.)</p>
+      <h2>Featured Momos</h2>
+      <p>Fresh picks from today's menu.</p>
       <div class="grid">
         {% for item in featured_items %}
           <article class="mini">
@@ -317,7 +331,7 @@
                 <h3>{{ item.name }}</h3>
                 <div class="price">{{ item.price_display }}</div>
               </div>
-              <p>{% if item.description %}{{ item.description }}{% else %}Handmade dumplings. Simple, good, fast.{% endif %}</p>
+              <p>{% if item.description %}{{ item.description }}{% else %}Handmade Tibetan dumplings, folded with care.{% endif %}</p>
             </div>
           </article>
         {% empty %}
@@ -327,7 +341,7 @@
           </div>
         {% endfor %}
       </div>
-      <div style="margin-top: 12px;">
+      <div style="margin-top: 16px;">
         <a class="btn btn-primary" href="{% url 'menu' %}">See Full Menu</a>
       </div>
     </div>
@@ -336,13 +350,13 @@
   <section class="cta-band" aria-label="Calls to action">
     <div class="cta-card one">
       <h2>Reserve a Table</h2>
-      <p>Bring friends. Bring appetite. Tell us your time and we’ll hold your spot.</p>
-      <a class="btn btn-secondary" href="{% url 'reservations' %}">Reservations</a>
+      <p>Gather your people. Tell us your time and we'll hold your spot.</p>
+      <a class="btn btn-primary" href="{% url 'reservations' %}">Reservations</a>
     </div>
     <div class="cta-card two">
       <h2>Meet the Kitchen</h2>
-      <p>We’re small, fast, and dumpling-obsessed. Peek behind the folds.</p>
-      <a class="btn" href="{% url 'about' %}">About Momo</a>
+      <p>A tiny Himalayan kitchen with a big obsession for the perfect fold.</p>
+      <a class="btn btn-secondary" href="{% url 'about' %}">About Momo</a>
     </div>
   </section>
 {% endblock %}

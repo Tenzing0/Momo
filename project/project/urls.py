@@ -19,5 +19,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("", include("app.urls")),
+    # Enables login/logout in DRF's browsable API UI.
+    path("api-auth/", include("rest_framework.urls")),
     path("admin/", admin.site.urls),
 ]

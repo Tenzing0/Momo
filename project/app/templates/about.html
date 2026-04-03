@@ -7,17 +7,18 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
-      margin-top: 16px;
+      gap: 18px;
+      margin-top: 18px;
       align-items: start;
     }
 
     .panel {
-      border-radius: 22px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 14px 34px rgba(20, 18, 31, 0.10);
-      padding: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.28);
+      border-top: 3px solid var(--crimson);
+      background: rgba(250,243,228,0.96);
+      box-shadow: var(--shadow);
+      padding: 22px;
       overflow: hidden;
     }
 
@@ -25,115 +26,118 @@
       display: inline-flex;
       gap: 8px;
       align-items: center;
-      padding: 7px 10px;
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.35);
+      background: rgba(200,150,12,0.10);
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .ornament-line {
+      height: 6px;
       border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(255, 210, 74, 0.22);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 10px;
+      margin: 12px 0 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold)      0px,  var(--gold)      16px,
+        var(--saffron)   16px, var(--saffron)   32px,
+        var(--crimson)   32px, var(--crimson)   48px,
+        var(--turquoise) 48px, var(--turquoise) 64px,
+        var(--crimson)   64px, var(--crimson)   80px,
+        var(--saffron)   80px, var(--saffron)   96px
+      );
+      opacity: 0.75;
     }
 
     .story {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
       margin-top: 16px;
     }
-
-    .story p { margin: 0; }
-
-    .photo {
-      border-radius: 22px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.12);
-      overflow: hidden;
-    }
-
-    .photo img {
-      width: 100%;
-      height: auto;
-      display: block;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .photo .cap {
-      padding: 10px 12px;
-      font-size: 13px;
-      color: rgba(20, 18, 31, 0.62);
-    }
-
-    .collage {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .polaroid {
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.80);
-      border: 1px solid rgba(20, 18, 31, 0.10);
-      box-shadow: 0 18px 44px rgba(20, 18, 31, 0.10);
-      padding: 10px;
-    }
-
-    .polaroid:nth-child(1) { transform: rotate(-1.2deg); }
-    .polaroid:nth-child(2) { transform: rotate(1.6deg); }
-    .polaroid:nth-child(3) { transform: rotate(0.6deg); }
-    .polaroid:nth-child(4) { transform: rotate(-1.6deg); }
-
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
-    }
-
-    .polaroid .note {
-      font-size: 12px;
-      margin-top: 8px;
-      color: rgba(20, 18, 31, 0.62);
-    }
+    .story p { margin: 0; font-style: italic; }
 
     .values {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .value {
-      border-radius: 18px;
-      border: 1px solid rgba(20, 18, 31, 0.10);
-      background: rgba(255, 255, 255, 0.70);
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.25);
+      border-top: 3px solid var(--saffron);
+      background: rgba(250,243,228,0.90);
       padding: 14px;
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      box-shadow: 0 4px 16px rgba(28,14,5,0.08);
     }
-
     .value h3 {
       margin: 0 0 6px;
-      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
-      font-size: 18px;
-      line-height: 1.2;
+      font-family: "Cinzel", serif;
+      font-size: 15px;
+      line-height: 1.25;
+      color: var(--crimson);
+    }
+    .value p { margin: 0; font-size: 13px; font-style: italic; }
+
+    /* ── Collage ──────────────────────────────────── */
+    .collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
-    .value p { margin: 0; font-size: 13px; }
+    .polaroid {
+      border-radius: 6px;
+      background: rgba(250,243,228,0.96);
+      border: 1px solid rgba(200,150,12,0.28);
+      box-shadow: 0 10px 30px rgba(28,14,5,0.14);
+      padding: 10px 10px 14px;
+      position: relative;
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 6px 6px 0 0;
+      background: var(--saffron);
+    }
+    .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.8deg); }
+    .polaroid:nth-child(3) { transform: rotate(0.7deg); }
+    .polaroid:nth-child(4) { transform: rotate(-1.8deg); }
 
-    .blobline {
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 210, 74, 0.9), rgba(255, 107, 74, 0.8), rgba(109, 182, 255, 0.8));
-      margin: 10px 0 12px;
-      opacity: 0.85;
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: linear-gradient(135deg, rgba(200,150,12,0.30), rgba(139,26,26,0.20));
+    }
+
+    .polaroid .note {
+      font-size: 12px;
+      margin-top: 8px;
+      color: rgba(28,14,5,0.55);
+      font-style: italic;
+      text-align: center;
+      font-family: "Lora", serif;
     }
 
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
       .story { grid-template-columns: 1fr; }
+      .values { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
       .values { grid-template-columns: 1fr; }
     }
   </style>
@@ -141,11 +145,11 @@
 
 {% block content %}
   <section class="hero">
-    <div class="kicker">ABOUT MOMO</div>
+    <div class="kicker">❖ ABOUT MOMO ❖</div>
     <h1>We make dumplings that disappear.</h1>
     <p>
-      Momo is a tiny dumpling kitchen with a big obsession: dough that’s springy, fillings that taste alive, and sauces
-      that make you rethink “just one more”.
+      Momo is a Tibetan kitchen with one obsession — dough that's springy, fillings that taste alive,
+      and sauces born from Himalayan tradition.
     </p>
     <div class="pillrow">
       <span class="pill"><b>Focus:</b> dumplings only</span>
@@ -156,16 +160,17 @@
 
   <section class="about-grid" aria-label="About content">
     <div class="panel">
-      <h2>Our Story</h2>
-      <div class="blobline" aria-hidden="true"></div>
+      <div class="kicker">❖ OUR STORY ❖</div>
+      <h2>From the Rooftop of the World</h2>
+      <div class="ornament-line" aria-hidden="true"></div>
       <div class="story">
         <p>
-          It started with a simple question: why do the best dumplings always come from the smallest places? We chased
-          that feeling. Not fancy. Not fussy. Just tight technique and loud flavor.
+          Momo traces its roots to the high plateaus of Tibet, where families gathered around steamers
+          on cold winter nights. We bring that warmth to your table — one fold at a time.
         </p>
         <p>
-          Every item on our menu is a dumpling on purpose. We’d rather do four things perfectly than forty things
-          politely. If you love spice, ask. If you hate onions, tell us. We’re listening.
+          We'd rather do four things perfectly than forty things politely. If you love spice, ask.
+          If you hate onions, tell us. Every momo is made to your table.
         </p>
       </div>
 
@@ -176,11 +181,11 @@
         </div>
         <div class="value">
           <h3>Saucy</h3>
-          <p>Chili oil, soy, vinegar. Balance first, heat second, joy always.</p>
+          <p>Chili oil, soy, achar. Balance first, heat second, joy always.</p>
         </div>
         <div class="value">
           <h3>Fast</h3>
-          <p>Quick service without the “fast food” taste. Hot dumplings, now.</p>
+          <p>Quick service without the "fast food" taste. Hot momos, now.</p>
         </div>
       </div>
     </div>
@@ -199,8 +204,8 @@
         <div class="note">Crispy bottom, tender top.</div>
       </div>
       <div class="polaroid">
-        <img src="https://picsum.photos/seed/momo-sauce/640/640" alt="Dumplings with chili oil sauce" loading="lazy" />
-        <div class="note">Sauce that wakes you up.</div>
+        <img src="https://picsum.photos/seed/momo-sauce/640/640" alt="Dumplings with chili sauce" loading="lazy" />
+        <div class="note">Achar that wakes you up.</div>
       </div>
     </div>
   </section>

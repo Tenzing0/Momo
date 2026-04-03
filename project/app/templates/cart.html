@@ -7,41 +7,45 @@
     .cart-wrap {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 16px;
-      margin-top: 16px;
+      gap: 18px;
+      margin-top: 18px;
       align-items: start;
     }
 
     .line {
       display: grid;
-      grid-template-columns: 84px 1fr auto;
-      gap: 12px;
+      grid-template-columns: 88px 1fr auto;
+      gap: 14px;
       align-items: center;
-      padding: 12px;
-      border-radius: 18px;
-      border: 1px solid rgba(20, 18, 31, 0.12);
-      background: rgba(255, 255, 255, 0.70);
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      padding: 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(200,150,12,0.22);
+      border-left: 3px solid var(--saffron);
+      background: rgba(250,243,228,0.94);
+      box-shadow: 0 4px 16px rgba(28,14,5,0.08);
+      transition: box-shadow 0.16s;
     }
-
+    .line:hover { box-shadow: 0 8px 24px rgba(28,14,5,0.12); }
     .line + .line { margin-top: 10px; }
 
     .thumb {
-      width: 84px;
-      height: 64px;
-      border-radius: 14px;
+      width: 88px;
+      height: 66px;
+      border-radius: 4px;
       object-fit: cover;
-      border: 1px solid rgba(20, 18, 31, 0.10);
-      background: linear-gradient(135deg, rgba(255, 210, 74, 0.55), rgba(109, 182, 255, 0.45));
+      border: 1px solid rgba(200,150,12,0.22);
+      background: linear-gradient(135deg, rgba(200,150,12,0.28), rgba(139,26,26,0.18));
+      display: block;
     }
 
     .meta h3 {
       margin: 0;
-      font-family: "Cooper Black", "Bookman Old Style", "Georgia", serif;
-      font-size: 18px;
-      line-height: 1.15;
+      font-family: "Cinzel", serif;
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--crimson-deep);
     }
-    .meta p { margin: 6px 0 0; font-size: 13px; color: rgba(20, 18, 31, 0.62); }
+    .meta p { margin: 5px 0 0; font-size: 13px; color: rgba(28,14,5,0.55); font-style: italic; }
 
     .right {
       display: flex;
@@ -54,75 +58,85 @@
     .qtyctrl {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(255, 210, 74, 0.18);
-      font-weight: 900;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.28);
+      background: rgba(200,150,12,0.08);
+      font-family: "Cinzel", serif;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .qbtn {
       appearance: none;
-      border: 1px solid rgba(20, 18, 31, 0.16);
-      background: rgba(255, 255, 255, 0.75);
-      border-radius: 999px;
+      border: 1px solid rgba(139,26,26,0.20);
+      background: rgba(139,26,26,0.07);
+      border-radius: 3px;
       width: 28px;
       height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 20px rgba(20, 18, 31, 0.06);
+      font-family: "Cinzel", serif;
       font-weight: 900;
-      line-height: 1;
+      font-size: 15px;
+      color: var(--crimson);
+      transition: background 0.14s;
     }
-    .qbtn:hover { transform: translateY(-1px); }
-
-    .qty {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(255, 210, 74, 0.22);
-      font-weight: 900;
-      white-space: nowrap;
-    }
+    .qbtn:hover { background: rgba(139,26,26,0.14); }
 
     .money {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px dashed rgba(20, 18, 31, 0.22);
-      background: rgba(83, 213, 160, 0.18);
-      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.30);
+      background: rgba(200,150,12,0.10);
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--crimson);
       white-space: nowrap;
     }
 
     .btn {
       appearance: none;
-      border: 1px solid rgba(20, 18, 31, 0.18);
-      background: rgba(255, 255, 255, 0.70);
-      border-radius: 999px;
-      padding: 9px 12px;
-      font-weight: 900;
+      border-radius: 3px;
+      padding: 9px 14px;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.08);
+      box-shadow: 0 4px 14px rgba(28,14,5,0.10);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: transform 0.16s, box-shadow 0.16s;
     }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 8px 20px rgba(28,14,5,0.15); }
     .btn-danger {
-      background: linear-gradient(180deg, rgba(255, 107, 74, 0.50), rgba(255, 107, 74, 0.20));
+      border: 1px solid rgba(155,32,32,0.30);
+      background: rgba(155,32,32,0.08);
+      color: var(--crimson) !important;
     }
+    .btn-danger:hover { background: rgba(155,32,32,0.14); }
     .btn-primary {
-      background: linear-gradient(180deg, rgba(109, 182, 255, 0.50), rgba(109, 182, 255, 0.20));
+      border: 1px solid var(--gold);
+      background: linear-gradient(160deg, #D4930E, #C8960C);
+      color: var(--crimson-deep) !important;
+    }
+    .btn-turquoise {
+      border: 1px solid #2A9D8F;
+      background: linear-gradient(160deg, #2AB5A5, #2A9D8F);
+      color: #fff !important;
     }
 
-    .summary h2 { margin-bottom: 6px; }
-    .row { display: flex; justify-content: space-between; gap: 12px; }
-    .row p { margin: 8px 0 0; }
+    .summary h2 { margin-bottom: 8px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(200,150,12,0.15); }
+    .row p { margin: 0; }
+    .row:last-of-type { border-bottom: none; }
 
     @media (max-width: 900px) {
       .cart-wrap { grid-template-columns: 1fr; }
@@ -134,17 +148,17 @@
 
 {% block content %}
   <section class="hero">
-    <h1>Cart</h1>
-    <p>Your dumplings are waiting. Add a few more, or head to reservations and dine in.</p>
+    <h1>Your Cart</h1>
+    <p>Your momos are waiting. Add more from the menu, or head to checkout.</p>
     <div class="pillrow">
       <span class="pill"><b>Tip:</b> add items from the Menu page</span>
-      <span class="pill"><b>Next:</b> book a table when ready</span>
+      <span class="pill"><b>Next:</b> checkout or book a table</span>
     </div>
   </section>
 
   <section class="cart-wrap" aria-label="Cart contents">
     <div class="card">
-      <h2 style="margin-bottom: 10px;">Items</h2>
+      <h2 style="margin-bottom: 12px;">Items</h2>
       {% for line in lines %}
         <div class="line">
           {% if line.item.image_url %}
@@ -162,7 +176,7 @@
             <div class="qtyctrl" aria-label="Quantity controls">
               <form method="post" action="{% url 'cart_decrease' line.item.id %}">
                 {% csrf_token %}
-                <button class="qbtn" type="submit" aria-label="Decrease quantity">-</button>
+                <button class="qbtn" type="submit" aria-label="Decrease quantity">−</button>
               </form>
               <span aria-label="Quantity">{{ line.quantity }}</span>
               <form method="post" action="{% url 'cart_add' line.item.id %}">
@@ -178,16 +192,16 @@
           </div>
         </div>
       {% empty %}
-        <p style="margin: 0; color: rgba(20, 18, 31, 0.62);">
-          Your cart is empty. Head to the Menu and add some dumplings.
+        <p style="margin: 0; color: rgba(28,14,5,0.55); font-style: italic;">
+          Your cart is empty — head to the Menu and add some momos.
         </p>
-        <div style="margin-top: 12px;">
+        <div style="margin-top: 14px;">
           <a class="btn btn-primary" href="{% url 'menu' %}">Browse Menu</a>
         </div>
       {% endfor %}
 
       {% if lines %}
-        <div style="margin-top: 12px;">
+        <div style="margin-top: 14px;">
           <form method="post" action="{% url 'cart_clear' %}">
             {% csrf_token %}
             <button class="btn btn-danger" type="submit">Clear Cart</button>
@@ -203,11 +217,11 @@
         <p><b>{{ subtotal_display }}</b></p>
       </div>
       {% if lines %}
-        <p style="margin-top: 10px;">Ready to pay? This is a dummy checkout.</p>
-        <a class="btn btn-primary" href="{% url 'checkout' %}">Checkout</a>
+        <p style="margin-top: 12px; font-style: italic; font-size: 13px;">Ready to pay? This is a demo checkout.</p>
+        <a class="btn btn-turquoise" href="{% url 'checkout' %}" style="margin-top: 8px;">Checkout</a>
       {% endif %}
-      <p style="margin-top: 10px;">Dine-in? Lock your time.</p>
-      <a class="btn btn-primary" href="{% url 'reservations' %}">Book a Table</a>
+      <p style="margin-top: 14px; font-style: italic; font-size: 13px;">Dining in? Reserve your table.</p>
+      <a class="btn btn-primary" href="{% url 'reservations' %}" style="margin-top: 8px;">Book a Table</a>
     </aside>
   </section>
 {% endblock %}

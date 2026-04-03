@@ -7,67 +7,84 @@
     .checkout-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
-      margin-top: 16px;
+      gap: 18px;
+      margin-top: 18px;
       align-items: start;
     }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-weight: 800; font-size: 13px; }
+    .field label {
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      color: var(--crimson);
+    }
 
     .field input {
       width: 100%;
-      border-radius: 16px;
-      border: 1px solid rgba(20, 18, 31, 0.16);
-      background: rgba(255, 255, 255, 0.78);
+      border-radius: 3px;
+      border: 1px solid rgba(200,150,12,0.30);
+      background: rgba(250,243,228,0.90);
       padding: 10px 12px;
-      font: inherit;
-      color: inherit;
-      box-shadow: 0 12px 26px rgba(20, 18, 31, 0.06);
+      font: 15px "Lora", serif;
+      color: var(--dark);
+      box-shadow: inset 0 2px 6px rgba(28,14,5,0.05);
+      transition: border-color 0.16s, box-shadow 0.16s;
     }
-
     .field input:focus {
       outline: none;
-      border-color: rgba(20, 18, 31, 0.32);
-      box-shadow: 0 0 0 5px rgba(109, 182, 255, 0.22), 0 12px 26px rgba(20, 18, 31, 0.06);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,150,12,0.15), inset 0 2px 6px rgba(28,14,5,0.05);
+    }
+    .field input[readonly] {
+      background: rgba(200,150,12,0.07);
+      color: var(--crimson);
+      font-family: "Cinzel", serif;
+      font-weight: 700;
     }
 
     .grid2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
-
     .grid3 {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr 0.8fr;
       gap: 14px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
-    .errors { margin: 6px 0 0; font-size: 13px; color: rgba(210, 58, 58, 0.95); }
-    .help { margin: 6px 0 0; font-size: 13px; color: rgba(20, 18, 31, 0.60); }
+    .errors { margin: 4px 0 0; font-size: 13px; color: #9B2020; }
+    .help { margin: 4px 0 0; font-size: 13px; color: rgba(28,14,5,0.50); font-style: italic; }
 
     .paybtn {
       appearance: none;
-      border: 1px solid rgba(20, 18, 31, 0.18);
-      background: linear-gradient(180deg, rgba(83, 213, 160, 0.70), rgba(83, 213, 160, 0.38));
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-weight: 900;
+      border: 1px solid var(--gold);
+      background: linear-gradient(160deg, #2AB5A5, #2A9D8F);
+      border-radius: 3px;
+      padding: 12px 24px;
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #fff;
       cursor: pointer;
-      box-shadow: 0 16px 34px rgba(20, 18, 31, 0.10);
-      margin-top: 14px;
+      box-shadow: 0 4px 14px rgba(28,14,5,0.14);
+      margin-top: 16px;
+      transition: transform 0.16s, box-shadow 0.16s;
     }
-    .paybtn:hover { transform: translateY(-1px); }
+    .paybtn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(28,14,5,0.20); }
 
-    .minirow { display: flex; justify-content: space-between; gap: 12px; }
-    .minirow p { margin: 8px 0 0; }
+    .minirow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(200,150,12,0.15); }
+    .minirow p { margin: 0; }
+    .minirow:last-of-type { border-bottom: none; }
 
     @media (max-width: 900px) {
       .checkout-grid { grid-template-columns: 1fr; }
-      .grid3 { grid-template-columns: 1fr; }
+      .grid3 { grid-template-columns: 1fr 1fr; }
       .grid2 { grid-template-columns: 1fr; }
     }
   </style>
@@ -76,17 +93,17 @@
 {% block content %}
   <section class="hero">
     <h1>Checkout</h1>
-    <p>This is a dummy payment system for demos. No real charge is made.</p>
+    <p>This is a demo payment system — no real charge is made.</p>
     <div class="pillrow">
-      <span class="pill"><b>Success:</b> 4242 4242 4242 4242</span>
-      <span class="pill"><b>Fail:</b> 4000 0000 0000 0002</span>
+      <span class="pill"><b>Success card:</b> 4242 4242 4242 4242</span>
+      <span class="pill"><b>Fail card:</b> 4000 0000 0000 0002</span>
     </div>
   </section>
 
   <section class="checkout-grid" aria-label="Checkout">
     <div class="card">
       <h2 style="margin-bottom: 6px;">Payment Details</h2>
-      <p class="help">Enter any details. Use the test card numbers above.</p>
+      <p class="help">Use the test card numbers above. Any name, email, expiry, and CVC will do.</p>
 
       <form method="post" novalidate>
         {% csrf_token %}
@@ -104,7 +121,7 @@
           </div>
         </div>
 
-        <div class="field" style="margin-top: 12px;">
+        <div class="field" style="margin-top: 14px;">
           <label for="id_card_number">Card Number</label>
           {{ form.card_number }}
           {% if form.card_number.errors %}<p class="errors">{{ form.card_number.errors }}</p>{% endif %}
@@ -134,7 +151,6 @@
 
     <script>
       (function () {
-        /* Card number: auto-format as groups of 4 */
         var cardInput = document.getElementById('id_card_number');
         if (cardInput) {
           cardInput.addEventListener('input', function () {
@@ -144,10 +160,9 @@
           });
         }
 
-        /* Expiry: auto-insert slash after MM */
         var expiryInput = document.getElementById('id_expiry');
         if (expiryInput) {
-          expiryInput.addEventListener('input', function (e) {
+          expiryInput.addEventListener('input', function () {
             var raw = this.value.replace(/\D/g, '').substring(0, 4);
             if (raw.length >= 3) {
               this.value = raw.substring(0, 2) + '/' + raw.substring(2);
@@ -157,7 +172,6 @@
           });
         }
 
-        /* Submit loading state */
         var form = document.querySelector('.checkout-grid form');
         if (form) {
           form.addEventListener('submit', function () {
@@ -181,8 +195,7 @@
         <p>Total</p>
         <p><b>{{ total_display }}</b></p>
       </div>
-      <p class="help" style="margin-top: 10px;">After payment success, we clear your cart and create an Order record.</p>
+      <p class="help" style="margin-top: 12px;">After a successful payment, your cart is cleared and an order record is created.</p>
     </aside>
   </section>
 {% endblock %}
-
